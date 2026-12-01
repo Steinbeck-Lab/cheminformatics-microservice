@@ -284,7 +284,7 @@ def get_rdkit_HOSE_codes(molecule: any, noOfSpheres: int) -> List[str]:
 
     gen = HoseGenerator()
     hosecodes = []
-    for i in range(0, len(molecule.GetAtoms()) - 1):
+    for i in range(molecule.GetNumAtoms()):
         hosecode = gen.get_Hose_codes(molecule, i, noOfSpheres)
         hosecodes.append(hosecode)
     return hosecodes

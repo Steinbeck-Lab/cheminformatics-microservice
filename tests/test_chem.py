@@ -242,7 +242,7 @@ def test_successful_check_errors(smiles, fix, expected, response_code):
             "rdkit",
             True,
             200,
-            '["C-4;(//)","N-3;(//)","C-3;(//)","N-2;(//)","C-3;(//)","C-3;(//)","C-3;(//)","O-1;(//)","N-3;(//)","C-3;(//)","O-1;(//)","N-3;(//)","C-4;(//)"]',
+            '["C-4;(//)","N-3;(//)","C-3;(//)","N-2;(//)","C-3;(//)","C-3;(//)","C-3;(//)","O-1;(//)","N-3;(//)","C-3;(//)","O-1;(//)","N-3;(//)","C-4;(//)","C-4;(//)"]',
         ),
     ],
 )
@@ -258,6 +258,21 @@ def test_successful_hose_codes(
     )
     assert response.status_code == success_response_code
     assert response.text == response_text
+
+
+@pytest.mark.parametrize(
+    "smiles, expected",
+    [
+        ("C", ["C-4;(//)"]),
+        ("CCO", ["C-4;(//)", "C-4;(//)", "O-2;(//)"]),
+    ],
+)
+def test_rdkit_hose_codes_include_last_atom(smiles, expected):
+    response = client.get(
+        f"/latest/chem/HOSEcode?smiles={smiles}&spheres=0&toolkit=rdkit",
+    )
+    assert response.status_code == 200
+    assert response.json() == expected
 
 
 # @pytest.mark.parametrize(
